@@ -206,11 +206,11 @@ function sumTab(){
   const k2=`<div class="card"><div class="kt">구매 기준(Q8)</div><div class="krow"><div><span class="lbl">가격 중시</span><span class="kv big red">${pc(q8p,N)}</span><span class="lbl">${q8p}곳</span></div><div><span class="lbl">품질·맛도 중시</span><span class="kv">${q8q}</span><span class="lbl">${pc(q8q,N)}</span></div><div><span class="lbl">규격·용량</span><span class="kv">${q8s}</span><span class="lbl">${pc(q8s,N)}</span></div></div></div>`;
   const k3=`<div class="card"><div class="kt">주 구매처(Q7)</div><div class="krow"><div><span class="lbl">둘 다 이용</span><span class="kv big blue">${chBoth}곳</span><span class="lbl">${pc(chBoth,N)}</span></div><div><span class="lbl">식자재마트</span><span class="kv">${chMart}</span><span class="lbl">${pc(chMart,N)}</span></div><div><span class="lbl">대리점</span><span class="kv">${chAg}</span><span class="lbl">${pc(chAg,N)}</span></div></div></div>`;
   const pts=[
-    `<b>가격이 이유이자 기준입니다.</b> ${N}곳 모두 가격 때문에 쓰지 않는다고 답했고, 구매 기준에서도 ${pc(q8p,N)}가 가격을 골랐습니다. 할인보다 <b>“실제로 얼마나 차이 나는지”</b>를 보여주는 것이 출발점입니다.`,
-    `<b>맛은 인정하고 가격만 걸립니다.</b> 메모 ${memoD.length}건 중 ${good}건이 “품질·맛은 좋은데 비싸다”는 내용이고, ${q8q}곳(${pc(q8q,N)})은 품질·맛도 함께 봅니다. 브랜드 설득보다 <b>단가 비교</b>가 통합니다.`,
-    `<b>단위가 맞지 않는 매장이 많습니다.</b> 대용량·말통·18L·소량을 말한 메모가 ${big}건, 규격·용량을 기준으로 고른 곳이 ${q8s}곳입니다. 소비자용 단가가 아닌 <b>업소용 대용량 kg당 단가</b>로 제안해야 합니다.`,
-    `<b>이미 이용하는 채널에서 바꿀 수 있습니다.</b> 식자재마트 ${chMart}곳, 대리점 ${chAg}곳으로 대상 전원이 두 채널 고객입니다. 매장마다 설득하기보다 <b>그 채널의 행사·재고·POP</b>를 움직이면 한 번에 여러 곳이 바뀝니다.`,
-    `<b>장류와 조미료가 핵심 품목입니다.</b> 메모에 가장 많이 나온 품목은 ${prodC.slice(0,4).map(x=>`${esc(x[0])}(${x[1]})`).join(', ')}입니다. 원가·물가 부담을 말한 메모도 ${marg}건입니다.`];
+    `<b>맛과 품질은 인정받고 있습니다.</b> 메모 ${memoD.length}건 중 ${good}건이 CJ 제품의 맛·품질을 좋게 말했고, ${q8q}곳(${pc(q8q,N)})은 구매할 때 품질·맛을 봅니다. 말로 설득하기보다 <b>샘플·맛 비교로 직접 써보게</b> 하는 것이 출발점입니다.`,
+    `<b>매장 사용량에 맞는 규격이 필요합니다.</b> 대용량·말통·18L·소량을 말한 메모가 ${big}건, 규격·용량을 기준으로 고른 곳이 ${q8s}곳입니다. <b>업소용 대용량 라인업</b>을 안내하고, 없는 규격은 개발 요청으로 모읍니다.`,
+    `<b>이미 이용하는 채널에서 바꿀 수 있습니다.</b> 식자재마트 ${chMart}곳, 대리점 ${chAg}곳으로 대상 전원이 두 채널 고객입니다. 매장마다 설득하기보다 <b>그 채널의 매대 진열·POP·재고</b>를 챙기면 한 번에 여러 곳에 닿습니다.`,
+    `<b>기존 거래처·레시피에 묶인 매장이 있습니다.</b> 기존 거래관계를 꼽은 곳이 ${D.filter(d=>d.q6.includes('기존 거래관계')).length}곳입니다. 전체 교체 대신 <b>한 품목 시험 사용</b>으로 시작하고, 거래 대리점에 협조를 구합니다.`,
+    `<b>장류와 조미료가 핵심 품목입니다.</b> 메모에 가장 많이 나온 품목은 ${prodC.slice(0,4).map(x=>`${esc(x[0])}(${x[1]})`).join(', ')}입니다. 첫 제안 품목으로 잡기 좋습니다.`];
   const segRows=SK.map(k=>{const s=C.segs[k],n=segN(k),p=D.filter(d=>d.g===k&&d.s==='과거 사용').length;return `<div class="seg" data-seg="${k}"><div class="sn"><span class="pri ${s.p}">${esc(s.pri)}</span>${esc(s.name)}</div><div class="bw"><div class="bar"><i style="width:${(n/N*100).toFixed(1)}%;background:${k==='A'?'var(--red)':k==='B'?'var(--gold)':'var(--blue)'}"></i></div><div class="sd">${esc(s.act[0])}</div></div><div class="num">${n}곳<div class="lbl" style="font-weight:500">미 ${n-p} · 과 ${p}</div></div></div>`}).join('');
   const road=[
     ['1~2주','즉시 전환 후보',['A유형 '+segN('A')+'곳 우선 방문','품목별 단가 비교표 전달','행사가로 첫 주문 유도']],
